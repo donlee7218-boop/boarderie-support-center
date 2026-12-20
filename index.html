@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><title>Boarderie Support Center</title>
+<meta name="claude:search" content="Internal customer support knowledge base for Boarderie, a premium charcuterie gifting brand. Agents search policies, follow order, shipping, damage and holiday procedures, and generate customer emails and internal action-taken notes. Warm ivory and deep green design with brass accents. Similar to a Help Center or Zendesk-style wiki.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style id="css">
+:root{--bg:#fbf9f5;--sf:#fff;--tx:#1d2723;--mu:#66706b;--ln:#e6e0d4;--gr:#1f3a32;--gd:#a8864b;--gl:#f3ecdd;--ok:#2f6b4f;--wa:#9a6a12;--er:#9b3b32;--sel:#1f3a32;--selt:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141b18;--sf:#1b2420;--tx:#ece8de;--mu:#9aa49f;--ln:#2c3832;--gr:#d8c79a;--gd:#c9a86a;--gl:#242d28;--ok:#7fc4a0;--wa:#e0b45a;--er:#e8887e;--sel:#d8c79a;--selt:#141b18}}
+:root[data-theme="dark"]{--bg:#141b18;--sf:#1b2420;--tx:#ece8de;--mu:#9aa49f;--ln:#2c3832;--gr:#d8c79a;--gd:#c9a86a;--gl:#242d28;--ok:#7fc4a0;--wa:#e0b45a;--er:#e8887e;--sel:#d8c79a;--selt:#141b18}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.15;margin:0 0 .5em}
+h1{font-size:2.4rem}h2{font-size:1.6rem}h3{font-size:1.2rem}
+a{color:var(--gr)}button,input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+nav{background:var(--gr);color:#f3ecdd;padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+:root[data-theme="dark"] nav,:root:not([data-theme="light"]) nav{}
+nav .brand{font-family:"Cormorant Garamond",serif;font-size:1.6rem;padding:0 8px 2px}nav small{display:block;padding:0 8px 16px;opacity:.7}
+nav a{display:block;padding:8px 10px;border-radius:6px;color:inherit;text-decoration:none;opacity:.88}
+nav a:hover,nav a.on{background:rgba(255,255,255,.12);opacity:1}
+main{padding:28px 36px 60px;max-width:1000px;width:100%}
+.top{display:flex;gap:10px;margin-bottom:22px;position:relative}
+.top input{flex:1;padding:12px 14px;border:1px solid var(--ln);border-radius:8px;background:var(--sf)}
+.btn{background:var(--sel);color:var(--selt);border:0;border-radius:8px;padding:9px 16px;cursor:pointer;font-weight:500}
+.btn.alt{background:transparent;color:var(--tx);border:1px solid var(--ln)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:14px 16px;text-decoration:none;color:inherit;display:block}
+a.card:hover{border-color:var(--gd)}.card b{display:block;margin-bottom:2px}.card span{color:var(--mu);font-size:.9rem}
+.tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:99px;border:1px solid var(--ln);margin-right:6px}
+.s-v{color:var(--ok);border-color:var(--ok)}.s-i{color:var(--gr);border-color:var(--gr)}.s-h{color:var(--wa);border-color:var(--wa)}.s-p{color:var(--er);border-color:var(--er)}
+.box{background:var(--gl);border-left:3px solid var(--gd);padding:12px 14px;border-radius:0 8px 8px 0;margin:12px 0;white-space:pre-wrap}
+.warn{border-left-color:var(--er)}
+.crumb{color:var(--mu);font-size:.85rem;margin-bottom:10px}
+label{display:block;font-size:.85rem;color:var(--mu);margin:10px 0 3px}
+.f input,.f select,.f textarea{width:100%;padding:9px 11px;border:1px solid var(--ln);border-radius:8px;background:var(--sf)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+details{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:10px 14px;margin:8px 0}summary{cursor:pointer;font-weight:500}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--ln);padding:8px;text-align:left}
+#sug{position:absolute;top:100%;left:0;right:0;background:var(--sf);border:1px solid var(--ln);border-radius:8px;z-index:5;display:none}
+#sug a{display:block;padding:8px 12px;text-decoration:none;color:inherit}#sug a:hover{background:var(--gl)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--sel);color:var(--selt);padding:8px 16px;border-radius:8px;display:none}
+:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
+@media(max-width:760px){.app{grid-template-columns:1fr}nav{position:static;height:auto;display:flex;flex-wrap:wrap;gap:2px}nav .brand,nav small{width:100%}main{padding:18px 16px 50px}.two{grid-template-columns:1fr}h1{font-size:1.9rem}}
+@media print{nav,.top,.row,#toast{display:none}.app{display:block}}
+</style></head><body>
+<div class="app"><nav id="nav"></nav><main>
+<div class="top"><input id="q" placeholder="Ask a question or search, e.g. customer received a damaged board" autocomplete="off"><button class="btn" id="go">Search</button><div id="sug"></div></div>
+<div id="view"></div></main></div><div id="toast"></div>
+<script type="application/json" id="seed">{}</script>
+<script id="app">
+const SIG="Mark Brandon Lee\nBoarderie Customer Support\ninfo@boarderie.com | 561-543-2313\nMon–Sat 9 AM–8 PM ET, Sun 11 AM–5 PM ET";
+const CATS=["Order Management","Shipping and Delivery","Damaged or Missing Items","Refunds and Cancellations","Product Information","Gift Messages","Rewards and Promotions","Holiday Support","FedEx Claims","Gorgias and Shopify","Escalations"];
+const ST={v:["Verified Policy","s-v"],i:["Internal SOP","s-i"],h:["Historical Case Reference","s-h"],p:["Pending Verification","s-p"]};
+const SEED=[
+{id:"order-verify",t:"Verify fulfillment status before any order change",c:0,s:"i",tags:"change edit modify label printed unfulfilled shipped",d:"Every order change starts with the fulfillment and production status.",
+steps:["Open the order in Shopify and read the fulfillment status.","Classify it: unfulfilled, being prepared, label printed, shipped, or delivered.","A printed label does not mean the package is moving. Check FedEx tracking before deciding.","Apply the current SOP for that stage. If the SOP is unclear, ask the Pod Leader.","Confirm the change in Shopify before telling the customer it is done."],
+pol:"Changes depend on the fulfillment stage and the current internal SOP. Do not assume a printed label can still be edited.",
+em:"Thanks for reaching out, {name}. I'm checking where your order is in our process right now so I can tell you exactly what we can still change. I'll follow up shortly with an update.",
+note:"Reviewed order status in Shopify and confirmed fulfillment stage. Reviewing change request against current SOP.",esc:"Status unclear, tracking conflicts with Shopify, or the customer disputes the stage."},
+{id:"address-change",t:"Shipping address change",c:0,s:"i",tags:"address correct wrong street fedex delivery manager unfulfilled",d:"Unfulfilled orders can be edited in Shopify. Fulfilled orders depend on FedEx.",
+steps:["Verify fulfillment status first (see the verification article).","Unfulfilled: update the address in Shopify, re-read it back to the customer.","Already fulfilled: explain that FedEx must approve any correction, which can take about 24-48 hours where applicable.","Mention FedEx Delivery Manager and possible pickup locations such as Walgreens, FedEx Office or Dollar General, subject to availability.","If the correction is urgent or needs an invoice, escalate to the shipping team. PO Boxes are not supported."],
+pol:"Never guarantee that FedEx will approve or complete an address change.",
+em:"Thanks for catching that, {name}. I've checked your order and here is where it stands: {status}. If your package has already been handed to FedEx, a correction has to be approved by them, so I can't promise the outcome, but I'll do everything I can to request it.",
+note:"Verified order status. {action} Customer notified by email.",esc:"Urgent delivery date, already out for delivery, or an invoice or tax difference is involved."},
+{id:"damaged",t:"Customer reports a damaged or spoiled board",c:2,s:"i",tags:"damaged broken spoiled melted board photo barcode received refund replacement",d:"Collect evidence, verify, then resolve only with current approval.",
+steps:["Acknowledge the problem warmly and do not blame the customer.","Verify the order and the delivery date in Shopify and FedEx.","Check the report is inside the reporting window (standard: photos within 24 hours of delivery; verify current policy).","Collect: time-dated photo of the damage, barcode underneath the board when applicable, shipping label, photos of the outer packaging, photos of damaged items.","Identify affected items, then choose a resolution (refund, replacement, store or future credit, discount code, approved goodwill).","Get Pod Leader approval where required before promising anything.","If the damage is a carrier issue, start the FedEx claim workflow."],
+pol:"Perishable food is generally final sale, with no standard returns or exchanges, for food safety. Never promise a refund, replacement or credit before checking policy, evidence, order status and approvals.",
+em:"I'm so sorry your order arrived this way, {name}. That's not the experience we want for you. To review this properly, could you send us: a photo of the damaged items with a visible date, the barcode on the underside of the board, the shipping label, and a photo of the outer box? Once we have these, I'll review everything and come back to you with next steps.",
+note:"Reviewed damage report and requested required photo evidence from customer. Awaiting photos before determining resolution.",esc:"No photos, outside the window, high order value, food safety concern, or the customer demands a specific resolution."},
+{id:"dnr",t:"Delivered but not received",c:1,s:"i",tags:"delivered not received missing package stolen wrong address fedex investigation protection",d:"Verify, check likely locations, open a FedEx investigation, then discuss options.",
+steps:["Check FedEx tracking and delivery confirmation (date, time, location notes, photo).","Confirm the shipping address on the order matches what the customer expects.","Ask the customer to check neighbors, porch, side doors and building offices.","Open a FedEx investigation or ask the customer to, as the SOP directs.","Check whether Premium Package Protection was purchased (it appears as an order line item).","Explain responsibility clearly: carrier investigation, package protection coverage, and Boarderie's resolution options are separate. Escalate if needed."],
+pol:"Resolution options depend on protection coverage and approval. Do not promise a reship or refund before verification.",
+em:"I'm sorry to hear your package shows as delivered but hasn't reached you, {name}. I've checked the tracking and I'm looking into it with FedEx. In the meantime, could you check around your property, with neighbors, and with your building office? I'll update you as soon as I have more.",
+note:"Reviewed FedEx tracking showing delivered. Advised customer on next steps and opened investigation. Pending FedEx response.",esc:"Repeated delivery failure, wrong-address delivery, or protection dispute."},
+{id:"holiday-macros",t:"Holiday macros: early shipping and printed labels",c:7,s:"i",tags:"holiday early shipping arriving early label printed no refund thanksgiving christmas new year macro",d:"Three standard macros for early-shipping complaints.",
+steps:["Holiday: Arriving Early (Why?): use when the customer asks why the order is shipping early. Explain the early shipping notification and delivery arrangement.","Holiday: Printing Label Early (No More Changes): use when a label is printed and the customer requests changes. Explain changes may no longer be possible, depending on stage.","Holiday: Printing Early (NO REFUND): use when a customer wants a cancellation or refund because the order was prepared early. Follow the approved holiday policy.","Early shipping is disclosed in the tracking email, FAQ and checkout terms. The team stands firm on the holiday shipping policy.","Boards use insulated packaging with Nordic Ice. Desserts may be shelf-stable. Do not assume identical packaging."],
+pol:"Stand firm on the holiday shipping policy; consult the Pod Leader for unusual concerns.",
+em:"Hi {name}, thanks for checking in. Because of the holiday schedule, some orders are prepared and shipped earlier than the date you may be expecting, so that everything arrives fresh and on time. This was shared in your tracking email, our FAQ and at checkout. Your order is packed in insulated packaging, and I'm happy to go over the tracking details with you.",
+note:"Replied with the holiday early-shipping explanation using the approved macro. No changes made to the order.",esc:"Customer threatens a chargeback or review, or reports a food safety issue."},
+{id:"gift-message",t:"Add or edit a gift message",c:5,s:"v",tags:"gift message card note 250 characters peel label recipient",d:"Max 250 characters. Always get the exact wording.",
+steps:["Verify fulfillment status before editing.","If the customer has not given exact wording, ask for it. Never write the message for them.","Check the length is 250 characters or fewer.","Update the order in Shopify and re-read the final wording back to the customer."],
+pol:"Gift message limit: 250 characters. Shipping label instruction: \"Open Here / Peel Slowly.\"",
+em:"Happy to help with the gift message, {name}! Could you send me the exact wording you'd like on the card? It can be up to 250 characters. Once I have it, I'll check your order status and update it.",
+note:"Requested exact gift message wording from customer. Awaiting confirmation before updating the order.",esc:"Label already printed or order shipped."},
+{id:"rewards",t:"Rewards points and discount codes",c:6,s:"h",tags:"rewards points redeem joy10 fedex30 coupon discount code combine referral",d:"Reference values from past cases. Verify current terms every time.",
+steps:["Check the customer's balance and the code's current expiration and terms.","Remember some promotions cannot be combined with points (example: points and JOY10 in a past case).","Reference values: 1,500 points = $15; 6,500 points = $65. A past 4,014-point balance used a 4,000-point / $40 redemption.","Rewards-related refunds have taken about 3-5 business days. State timelines accurately.","Referral reference of $75 is subject to program terms."],
+pol:"Historical references only. Never guarantee a code works without checking its expiration and terms.",
+em:"Thanks for reaching out about your rewards, {name}. I've looked at your account and promo code. {status} Some promotions can't be combined, so here is what you can do: {action}",
+note:"Reviewed rewards balance and promo code terms. {action}",esc:"Missing points, failed redemption, or customer disputes a promotion's terms."},
+{id:"refund",t:"Refunds, credits and cancellations",c:3,s:"i",tags:"refund credit cancel final sale processed pending store credit future purchase",d:"Be exact about what has and has not happened.",
+steps:["Check policy, evidence, order status and approval first.","Keep the states separate: refund processed, requested, pending; credit issued vs offered.","Only say a refund is complete after the transaction is actually processed.","Cancellation after a label is printed: see holiday and fulfillment articles; escalate if unclear."],
+pol:"Perishable food is generally final sale. Historical cases (a $20 Future credit for expired crackers, a $10.74 state-tax invoice for an address correction, an $11.12 protection line item) are examples, not policy.",
+em:"Thanks for your patience, {name}. {status} {action}",note:"{action}",esc:"Refund dispute, chargeback, or any exception request."},
+{id:"fedex-claim",t:"FedEx damage claim workflow",c:8,s:"i",tags:"fedex claim spreadsheet damage screenshot reference",d:"Prepare, file, and track a carrier claim.",
+steps:["Confirm the case is a carrier damage case with complete customer evidence.","Screenshot the Shopify order and the FedEx tracking page.","Save damage photo 1, damage photo 2, and any additional evidence.","Add a spreadsheet row: Order Number, Tracking Number, Board Price, Shipping Cost, Shipping Type, Quantity, Date Claim Filed, Claim Status, Claim Reference Number, Notes.","File the claim with FedEx. Record the reference number only after submission is confirmed.","Track the claim and update the internal ticket."],
+pol:"Do not say a claim is filed until FedEx confirms the submission.",
+em:"Thanks for sending those photos, {name}. I've collected everything we need and I'm working on the carrier side of this. I'll update you as soon as I have an outcome.",
+note:"Reviewed damage report and collected order, tracking and photo evidence for the FedEx claim. Claim not yet filed.",esc:"Missing evidence or claim denied."},
+{id:"tracking-csv",t:"Bulk tracking updates from CSV",c:9,s:"i",tags:"csv tracking shopify bulk BoarderiePhase2 ordernumber datashipped",d:"Match carefully; never overwrite tracking blindly.",
+steps:["Review the CSV (example: BoarderiePhase2-Output-2026-12-17-01-08-36.csv): OrderNumber, PoNumber, ShipToName, Email, address, TrackingNumber, DateShipped, totals, line items.","Match each OrderNumber to the Shopify order and confirm name and line items.","Verify the tracking number and shipping details.","Update only the correct order. Do not overwrite existing tracking without verifying the shipment.","Record completed updates and flag missing or mismatched rows."],
+pol:"QC checklist: no duplicates, no blank tracking, names match, dates plausible, existing tracking untouched.",
+em:"",note:"Updated tracking numbers from the shipping CSV after matching order numbers. Flagged mismatches for review.",esc:"Any unmatched or duplicate record."},
+{id:"products",t:"Product reference (verify per order)",c:4,s:"p",tags:"product bundle holiday hosting oprah crackers honeycomb gluten free new year small classic serves",d:"Past case references only. Confirm each product on its page.",
+steps:["Holiday Hosting Bundle: Large Charcuterie Board + 4 Baked Brie.","Oprah Bundle: Large Board + 4 Baked Brie.","Classic Medium & Charcuterie includes one 4 oz box of Rosemary & Olive Oil Crackers.","Fresh Honeycomb is an add-on with Large Cranberry, Orange & Pecan Baked Brie.","Gluten-free crackers: $10 add-on, subject to current pricing.","New Year's Small Classic serves about 3-4."],
+pol:"Do not assume every board has the same crackers or add-ons. Never state allergen or dietary claims unless officially documented.",
+em:"Great question, {name}. I'm confirming the exact details for that product so I give you accurate information. {status}",note:"Verified product details against the product page before replying.",esc:"Allergen or dietary question without official documentation."},
+{id:"gorgias",t:"Gorgias: reviewing AI-drafted replies",c:9,s:"i",tags:"gorgias ai draft macro tag ticket pending-cancellation status",d:"A human checks every AI draft.",
+steps:["Read the original customer message.","Read the AI draft.","Verify every claim against policy and the order.","Remove unsupported promises and fix errors.","Make it sound natural and human.","Send, then document the action taken.","Update the ticket status (open, pending, closed) and tags, such as PENDING-CANCELLATION per internal procedure."],
+pol:"Never send an AI draft unreviewed.",em:"",note:"Reviewed AI-generated draft, corrected unsupported statements, and sent the reply.",esc:"Draft conflicts with policy."},
+{id:"wrong-product",t:"Customer received the wrong product",c:2,s:"i",tags:"wrong incorrect product mixed up different board",d:"Confirm what was ordered versus what arrived before offering anything.",steps:["Compare the Shopify line items with the customer's photos and packing slip.","Check the shipping label and barcode match the order.","Request clear photos if missing.","Decide the resolution under current policy and get approval where required.","Document whether this was a fulfillment error and flag it to the shipping team."],pol:"Do not promise a replacement or refund until the order, evidence and approval are checked.",em:"I'm sorry this isn't what you ordered, {name}. I'm comparing your order with the photos so I can fix this properly. {status} {action}",note:"Compared order line items with customer photos and flagged a possible fulfillment error. {action}",esc:"Confirmed fulfillment error, high-value order, or customer requests an exception."},
+{id:"expired-crackers",t:"Customer says crackers are expired",c:2,s:"h",tags:"expired crackers date quality stale food",d:"Past case: handled with a $20 Future credit. Not a standing policy.",steps:["Ask for a photo of the printed date and the package.","Verify the order and delivery date.","Check current policy and approval requirements before offering anything.","Report the batch issue to the Pod Leader so the product team knows."],pol:"The $20 Future credit was a case-specific resolution. Do not quote it as policy.",em:"Thank you for letting us know, {name}, and I'm sorry about the crackers. Could you send a photo showing the date on the package? Once I have it I'll review your order and follow up with next steps.",note:"Requested photo of expiration date from customer. Awaiting photo before review.",esc:"Date confirmed expired, multiple reports, or any food safety concern."},
+{id:"missing-addon",t:"Missing add-on or ingredient",c:2,s:"i",tags:"missing add-on ingredient honeycomb crackers not included",d:"Check what the order actually included before agreeing something is missing.",steps:["Open the order and list every line item and add-on.","Check the product page: not every board has the same contents.","Ask for photos of the box contents and packing slip.","If confirmed missing, resolve under current policy with approval where needed."],pol:"Never assume a product includes an item. Verify the specific product and order.",em:"Thanks for telling us, {name}. I'm checking exactly what your order should have included. Could you send a photo of everything in the box? {status}",note:"Verified order contents against product details. Requested photos from customer.",esc:"Confirmed missing items on a gift order or a repeat issue."},
+{id:"cancel-label",t:"Cancellation after the label is printed",c:3,s:"i",tags:"cancel cancellation label printed refund stop shipment holiday",d:"Check production stage. A printed label does not mean it is moving.",steps:["Verify fulfillment status and FedEx tracking.","If unfulfilled and not prepared, follow the cancellation SOP and refund as approved.","If prepared or labeled, explain changes may no longer be possible. In holiday season use the approved macro.","If the customer insists, escalate. Do not make exceptions yourself.","Add the PENDING-CANCELLATION tag only per internal procedure."],pol:"Perishable products are generally final sale. Holiday early-preparation is disclosed in the tracking email, FAQ and checkout.",em:"I understand, {name}, and I'm sorry for the change of plans. I've checked your order: {status} Because it has already been prepared, I can't promise a cancellation, but I'm confirming with our team and will update you.",note:"Reviewed cancellation request against fulfillment status. {action}",esc:"Customer demands a refund, threatens a chargeback or review, or the order status is unclear."},
+{id:"delivery-date",t:"Change the delivery date",c:0,s:"i",tags:"delivery date reschedule later earlier arrive different day",d:"Depends on stage and the shipping schedule.",steps:["Verify fulfillment stage.","Unfulfilled: check which delivery dates are available for the product.","Prepared or shipped: explain FedEx limits and Delivery Manager options.","Confirm the new date in Shopify before telling the customer.","Never guarantee a FedEx delivery date."],pol:"Perishables need a delivery date the customer can receive in person. Verify the current shipping schedule.",em:"Happy to look into a new date, {name}. {status} I'll confirm what's possible and follow up shortly. {action}",note:"Reviewed delivery date change request against fulfillment status. {action}",esc:"Order already shipped or date is urgent."},
+{id:"no-movement",t:"Label created but no tracking movement",c:1,s:"i",tags:"tracking no movement label created not scanned early notification delayed shipment",d:"Common right after a label is made. Verify before reassuring.",steps:["Check the label creation date and the ship date on the order.","Check FedEx tracking for the latest scan.","If it is before the expected ship date, explain the process without guaranteeing a time.","If it is past the ship date with no scan, ask the shipping team.","Use the holiday macros if the concern is early shipping."],pol:"A printed label does not mean the package has moved. Do not guarantee delivery times.",em:"Thanks for checking in, {name}. I looked at your tracking: {status} I'll keep an eye on it and update you if anything changes.",note:"Reviewed FedEx tracking showing label created, no scan yet. Updated customer.",esc:"No scan after the expected ship date."},
+{id:"package-protection",t:"Premium Package Protection",c:1,s:"p",tags:"premium package protection insurance coverage claim line item",d:"Coverage terms need confirming. Do not guess what it covers.",steps:["Check whether the order includes the protection line item (it appeared at $11.12 in one past case).","Read the current protection terms before answering.","Explain clearly: carrier liability, protection coverage and Boarderie options are different.","Escalate protection disputes."],pol:"Pending verification. The past price is a historical reference only.",em:"Good question, {name}. I'm confirming exactly what Premium Package Protection covers on your order so I give you the right answer. {status}",note:"Checked order for Premium Package Protection and reviewed coverage terms.",esc:"Any dispute over what protection covers."},
+{id:"allergen-storage",t:"Allergens, ingredients, storage and refrigeration",c:4,s:"p",tags:"allergen ingredient refrigerate storage nut gluten dairy ice nordic dietary vegetarian",d:"Never invent allergen or dietary claims.",steps:["Use only officially documented ingredient and allergen information for the specific product.","If it is not documented, say you are confirming and ask the Pod Leader.","Cheese and charcuterie boards ship in insulated packaging with Nordic Ice and are perishable. Desserts may be shelf-stable. Confirm per product.","Gluten-free crackers have been a $10 add-on (check current price).","Vegetarian or non-meat changes: check whether the product can be modified before agreeing."],pol:"Pending verification. Add official allergen data in Admin once confirmed.",em:"Thanks for asking, {name}. For your safety I want to give you accurate information, so I'm confirming the details for that product and will reply shortly. {status}",note:"Customer asked about ingredients or allergens. Confirming official product information before replying.",esc:"Any allergic reaction or health concern: escalate immediately."},
+{id:"discount-fail",t:"Discount code will not work",c:6,s:"i",tags:"discount code coupon not working expired combine exclusion",d:"Check expiry, exclusions and stacking.",steps:["Check the code's expiration, product exclusions and minimum spend.","Check whether it conflicts with reward points or another promotion.","Explain the specific reason to the customer.","Do not honor an expired or ineligible code without approval."],pol:"Never state a code is valid without checking its terms.",em:"Sorry about the trouble with your code, {name}. I checked it and here's what's happening: {status} {action}",note:"Reviewed discount code terms. {action}",esc:"Customer requests an exception."},
+{id:"esc-general",t:"Escalation: exceptions and unclear policy",c:10,s:"i",tags:"escalate escalation pod leader exception unclear conflicting repeated failure incorrect delivery technical",d:"When and how to hand a case to the Pod Leader.",steps:["Escalate when: a customer demands an exception, policy is unclear or conflicting, delivery has failed repeatedly, or a refund is disputed.","Collect: order number, tracking, fulfillment status, photos, a summary of what the customer wants, and what you already told them.","Tell the customer you are reviewing with the team and will follow up. Do not promise an outcome.","Write the internal escalation note and set the ticket to pending."],pol:"Never promise an exception. Add verified internal contacts here only once confirmed.",em:"Thank you for your patience, {name}. I want to make sure this is handled correctly, so I've asked a senior teammate to review your case. We'll follow up as soon as we have an answer.",note:"Reviewed the customer's concern and escalated the case to the Pod Leader for further review and resolution.",esc:"This is the escalation article."},
+{id:"esc-chargeback",t:"Escalation: chargebacks, reviews and disputes",c:10,s:"i",tags:"chargeback dispute negative review threat angry refund dispute",d:"Stay calm, do not concede, escalate.",steps:["Acknowledge the frustration sincerely.","Restate the facts and policy once, in plain words.","Do not argue or offer unapproved resolutions.","Escalate with the full timeline and all messages."],pol:"Respond to threats with empathy and facts, not exceptions.",em:"I hear how frustrating this has been, {name}, and I'm sorry. I've shared your case with our team lead so they can review everything carefully. {status}",note:"Customer raised a dispute. Documented timeline and escalated to the Pod Leader.",esc:"Always escalate."},
+{id:"esc-food-safety",t:"Escalation: food safety complaints",c:10,s:"i",tags:"food safety sick illness mold spoiled warm temperature unsafe",d:"Treat as high priority.",steps:["Tell the customer not to eat the product if they have any doubt.","Collect photos, lot or date codes, the delivery time and the temperature condition.","If anyone is ill, escalate to the Pod Leader immediately.","Document everything and do not speculate about the cause."],pol:"Do not make medical statements or admissions. Escalate promptly.",em:"I'm very sorry, {name}. Please don't eat anything you're unsure about. Could you send photos and the date codes on the packaging? I'm passing this to our team right away.",note:"Food safety concern reported. Collected evidence and escalated immediately.",esc:"Always escalate."},
+{id:"gorgias-flow",t:"Gorgias ticket workflow",c:9,s:"i",tags:"gorgias ticket assign tag status open pending closed internal note macro follow-up customer identification",d:"From first read to closed ticket.",steps:["Read the whole thread and identify the customer. Match the email to the Shopify order.","Verify order and tracking before writing anything.","Assign the ticket to yourself and add the right tags. Use PENDING-CANCELLATION only per the internal procedure.","Reply using a macro or the generator, then edit it so it sounds human.","Add an internal note with the action taken, marked completed, pending, awaiting approval or escalated.","Set status: pending if waiting on the customer or team, closed only when resolved.","Schedule a follow-up if a promise was made."],pol:"Confirm current tag names and macro list with the Pod Leader. Pending verification for any tag not listed here.",em:"",note:"Reviewed ticket, verified order, replied to customer, and set status to pending.",esc:"Conflicting information or a policy gap."},
+{id:"order-status",t:"Order status and tracking inquiries",c:0,s:"i",tags:"order status tracking number confirmation email missing where is my order",d:"Answer from verified data only.",steps:["Find the order in Shopify by name or email.","Check the fulfillment status and tracking number.","Open FedEx tracking and read the latest scan.","If the confirmation email is missing, check the email on the order and the spam folder, then resend if possible.","Reply with the verified status only."],pol:"Do not guarantee delivery times.",em:"Thanks for checking in, {name}. Your order is currently {status}. {action}",note:"Reviewed order and FedEx tracking and shared the latest update with the customer.",esc:"Tracking conflicts with Shopify."},
+{id:"duplicate-order",t:"Duplicate orders",c:0,s:"p",tags:"duplicate double charged twice order",d:"Confirm they are true duplicates before acting.",steps:["Compare both orders: items, address, delivery date, payment.","Check fulfillment status of each.","Ask the customer which one to keep if unclear.","Cancellation or refund follows current policy and approval."],pol:"Pending verification. Confirm the duplicate-order SOP with the Pod Leader.",em:"Thanks for flagging this, {name}. I see two orders on your account: {status} Which would you like to keep?",note:"Identified possible duplicate orders and asked customer to confirm.",esc:"Both orders already prepared."}
+];
+const SD=(()=>{try{return JSON.parse(document.getElementById('seed').textContent)||{}}catch(e){return{}}})();
+let KB=SD.kb||SEED,fav=load("fav",[]),rec=load("rec",[]),ANN=SD.ann||"",EID="",ADMIN=false,ART=null;
+(async()=>{try{const u=await claude.use('user');ADMIN=!!(u&&await u.isOwner());if(ADMIN){ART=await claude.use('artifact');if(!ART)ADMIN=false}}catch(e){}if(ADMIN)route()})();
+function load(k,d){if(k=='kb'||k=='hub'||k=='prod')return d;try{const v=localStorage.getItem("bsc_"+k);return v?JSON.parse(v):d}catch(e){return d}}
+let pt;function save(k,v){if(k=='kb'||k=='hub'||k=='prod'){clearTimeout(pt);pt=setTimeout(pub,700);return}try{localStorage.setItem("bsc_"+k,JSON.stringify(v))}catch(e){}}
+function buildDoc(){const E=i=>document.getElementById(i).textContent,j=JSON.stringify({kb:KB,hub:HUB,prod:PROD,ecat:ECAT,ann:ANN}).split('<').join(String.fromCharCode(92)+'u003c'),X='</scr'+'ipt>';
+return `<!DOCTYPE html>
+<html lang='en' data-theme='light'><head><meta charset='utf-8'><title>Boarderie Support Center</title>
+<meta name='claude:search' content='Internal customer support knowledge base for Boarderie, a premium charcuterie gifting brand. Agents search policies, follow order, shipping, damage and holiday procedures, and generate customer emails and internal action-taken notes. Warm ivory and deep green design with brass accents. Similar to a Help Center or Zendesk-style wiki.'>
+<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'>
+<link href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Figtree:wght@400;500;600&display=swap' rel='stylesheet'>
+<style id='css'>${E('css')}</style></head><body>
+<div class='app'><nav id='nav'></nav><main>
+<div class='top'><input id='q' placeholder='Ask a question or search, e.g. customer received a damaged board' autocomplete='off'><button class='btn' id='go'>Search</button><div id='sug'></div></div>
+<div id='view'></div></main></div><div id='toast'></div>
+<script type='application/json' id='seed'>${j}${X}
+<script id='app'>${E('app')}${X}</body></html>`}
+async function pub(){if(!ART){toast('Only the owner can save changes');return}try{await ART.publish(buildDoc());toast('Saved for everyone')}catch(e){toast(e&&e.code=='conflict'?'A newer version loaded':'Could not save')}}
+function lockUI(){document.querySelectorAll('[data-hst]').forEach(s=>s.replaceWith(s.value));document.querySelectorAll('[data-hd],[data-pd]').forEach(b=>b.remove());['hadd','padd'].forEach(id=>{const b=document.getElementById(id);if(!b)return;const r=b.parentElement,f=r.previousElementSibling,h=f.previousElementSibling;[r,f,h].forEach(x=>x.remove())})}
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",1600)}
+function copy(txt){const done=()=>toast("Copied");navigator.clipboard?navigator.clipboard.writeText(txt).then(done,()=>fb(txt,done)):fb(txt,done)}
+function fb(t,d){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();d()}
+const NAV=[["home","Home"],["kb","Knowledge base"],["products","Products"],["cat-10","Escalations"],["hub","Improvement hub"],["email","Email generator"],["notes","Action note generator"],["templates","Email templates"],["quick","Quick reference"],["saved","Saved and recent"]];
+function drawNav(h){$("#nav").innerHTML='<div class="brand">Boarderie</div><small>Support Center</small>'+NAV.map(n=>`<a href="#${n[0]}" class="${h==n[0]?"on":""}">${n[1]}</a>`).join("")+(ADMIN?`<a href="#admin" class="${h=="admin"?"on":""}">Admin</a>`:"")+'<a href="#" id="th">Switch light/dark</a>'}
+const badge=a=>`<span class="tag ${ST[a.s][1]}">${ST[a.s][0]}</span>`;
+const artCard=a=>`<a class="card" href="#a-${a.id}"><b>${esc(a.t)}</b><span>${esc(a.d)}</span><div style="margin-top:6px">${badge(a)}</div></a>`;
+const STOP=new Set("a an the i do how what should can if is to of for with my me customer when does and or in on it be".split(" "));
+function search(q){const w=q.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(x=>x&&!STOP.has(x));if(!w.length)return[];
+return KB.map(a=>{const h=(a.t+" "+a.tags+" "+a.d+" "+a.pol+" "+a.steps.join(" ")).toLowerCase();let sc=0;w.forEach(x=>{const st=x.replace(/(ed|ing|s)$/,"");if(a.t.toLowerCase().includes(st))sc+=4;if(a.tags.toLowerCase().includes(st))sc+=3;if(h.includes(st))sc+=1});return[a,sc]}).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
+function home(){return`<h1>Welcome to the Boarderie Support Center.</h1><p style="color:var(--mu)">Find the policy, the next step, the customer email and the internal note in one place.</p>
+${ANN?`<div class="box"><b>Announcement.</b> ${esc(ANN)}</div>`:""}<h2>Support categories</h2><div class="grid">${CATS.map((c,i)=>`<a class="card" href="#cat-${i}"><b>${c}</b><span>${KB.filter(a=>a.c==i).length} articles</span></a>`).join("")}<a class="card" href="#email"><b>Email Response Templates</b><span>Generator and library</span></a><a class="card" href="#notes"><b>Internal Action Taken Notes</b><span>Write factual notes</span></a></div>
+<h2 style="margin-top:28px">Most used</h2><div class="grid">${KB.slice(0,6).map(artCard).join("")}</div>
+<div class="box warn"><b>Reminder.</b> Perishable food is generally final sale. Never promise a refund, replacement, credit or FedEx outcome before you have checked policy, evidence and approvals. Anything marked Historical Case Reference is an example, not policy.</div>`}
+function kb(cat){const l=cat==null?KB:KB.filter(a=>a.c==cat);return`<div class="crumb"><a href="#home">Home</a> / Knowledge base${cat!=null?" / "+CATS[cat]:""}</div><h1>${cat!=null?CATS[cat]:"Knowledge base"}</h1>
+<div class="row">${CATS.map((c,i)=>`<a class="tag" href="#cat-${i}">${c}</a>`).join("")}</div><div class="grid">${l.map(artCard).join("")||"<p>No articles in this category yet. Add one in Admin.</p>"}</div>`}
+function article(id){const a=KB.find(x=>x.id==id);if(!a)return"<h1>Article not found</h1><a href='#kb'>Back to knowledge base</a>";
+rec=[id,...rec.filter(x=>x!=id)].slice(0,8);save("rec",rec);const f=fav.includes(id);
+const em=a.em?a.em.replace(/\{name\}/g,"[Customer name]").replace(/\{status\}/g,"[verified status]").replace(/\{action\}/g,"[action taken]")+"\n\n"+SIG:"";
+return`<div class="crumb"><a href="#home">Home</a> / <a href="#cat-${a.c}">${CATS[a.c]}</a> / ${esc(a.t)}</div><h1>${esc(a.t)}</h1><p>${badge(a)}</p><p>${esc(a.d)}</p>
+<div class="row"><button class="btn alt" id="fv">${f?"Remove bookmark":"Bookmark"}</button><button class="btn alt" onclick="print()">Print SOP</button></div>
+<h2>Procedure</h2><ol>${a.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><h2>Policy</h2><div class="box">${esc(a.pol)}</div>
+${em?`<h2>Recommended email</h2><div class="box" id="em">${esc(em)}</div><button class="btn" data-c="em">Copy email</button>`:""}
+<h2>Internal action-taken note</h2><div class="box" id="nt">${esc(a.note.replace(/\{action\}/g,"[what you actually did]"))}</div><button class="btn" data-c="nt">Copy note</button>
+<h2>Escalate when</h2><div class="box warn">${esc(a.esc)}</div><p style="color:var(--mu)">Source: ${esc(a.src||"Project brief")}. Last updated: ${a.upd||"starter content"}. Re-verify against the current policy and Pod Leader instructions.</p>`}
+function emailGen(){return`<h1>Email response generator</h1><p style="color:var(--mu)">Only facts you enter are used. Nothing is invented.</p><div class="f two"><div>
+<label>Customer name</label><input id="n"><label>Order number (optional)</label><input id="o"><label>Customer concern</label><textarea id="cn" rows="3"></textarea><label>Verified order status</label><input id="vs" placeholder="e.g. label printed, not yet scanned by FedEx"></div><div>
+<label>Action already taken</label><input id="ac"><label>Resolution state</label><select id="rs"><option value="">No resolution yet, information only</option><option value="rp">Refund already processed</option><option value="rq">Refund requested, pending</option><option value="co">Credit offered, not yet accepted</option><option value="ci">Credit issued</option><option value="rr">Replacement approved</option><option value="es">Escalated for review</option></select>
+<label>Details of resolution (amount, timeline)</label><input id="rd"><label>Applicable policy (plain words)</label><input id="po"><label>Additional instructions</label><input id="ai"></div></div>
+<div class="row"><label style="margin:0"><input type="checkbox" id="ap"> Required approval and confirmation obtained for the resolution above</label></div>
+<button class="btn" id="mk">Generate email</button><div id="out"></div>`}
+function genEmail(){const g=i=>$("#"+i).value.trim(),rs=g("rs"),miss=[];
+if(!g("n"))miss.push("Customer name");if(!g("cn"))miss.push("Customer concern");if(!g("vs"))miss.push("Verified order status");
+if(rs&&!$("#ap").checked)miss.push("Approval or confirmation for the resolution (box unchecked)");if(rs&&!g("rd"))miss.push("Resolution details");
+if(miss.length){$("#out").innerHTML=`<div class="box warn"><b>Verify before generating:</b>\n- ${miss.map(esc).join("\n- ")}</div>`;return}
+const R={rp:`Your refund has been processed. ${g("rd")}`,rq:`I've requested your refund and it is currently pending. ${g("rd")}`,co:`We'd like to offer you the following: ${g("rd")} Let me know if you'd like to accept it and I'll take care of the rest.`,ci:`I've issued your credit. ${g("rd")}`,rr:`Your replacement has been approved. ${g("rd")}`,es:`I've passed your case to our team lead for a closer review, and we'll follow up as soon as we have an update. ${g("rd")}`};
+const body=`Hi ${g("n")},\n\nThank you for reaching out${g("o")?" about order "+g("o"):""}. I'm sorry for the trouble with ${g("cn").replace(/\.$/,"")}.\n\nHere is what I found: ${g("vs").replace(/\.$/,"")}.${g("ac")?" "+g("ac").replace(/\.$/,"")+".":""}${g("po")?"\n\nFor context, "+g("po").replace(/\.$/,"")+".":""}\n\n${rs?R[rs]:"Here are the next steps: I'll keep an eye on this and update you as soon as I have more information."}${g("ai")?"\n\n"+g("ai"):""}\n\nPlease reply here if there's anything else I can help with.\n\nWarmly,\n${SIG}`;
+const sub=`Update on your Boarderie order${g("o")?" "+g("o"):""}`;
+$("#out").innerHTML=`<h3>Subject</h3><div class="box" id="sb">${esc(sub)}</div><h3>Email</h3><div class="box" id="bd">${esc(body)}</div><button class="btn" data-c="bd">Copy email</button> <button class="btn alt" data-c="sb">Copy subject</button>`}
+function noteGen(){return`<h1>Action note generator</h1><p style="color:var(--mu)">Enter what you actually did. The note reflects its true status.</p><div class="f"><label>Action</label><input id="na" placeholder="e.g. updated the shipping address in Shopify"><label>Status</label><select id="ns"><option value="c">Completed</option><option value="p">Pending</option><option value="a">Awaiting approval</option><option value="e">Escalated</option></select><label>Customer notified?</label><select id="nn"><option value="y">Yes, by email</option><option value="n">No</option></select></div><div class="row"><button class="btn" id="nm">Generate note</button></div><div id="out"></div>
+<h2>Examples</h2>${["Verified the order and successfully updated the shipping address in Shopify. Customer notified via email.","Added the customer's requested gift message to the order. Verified the update and notified the customer.","Reviewed the customer's concern and escalated the case to the Pod Leader for further review and resolution."].map(x=>`<div class="box">${esc(x)}</div>`).join("")}`}
+function genNote(){const a=$("#na").value.trim().replace(/\.$/,"");if(!a){$("#out").innerHTML='<div class="box warn">Enter the action first.</div>';return}
+const s=$("#ns").value,l=a.charAt(0).toLowerCase()+a.slice(1),T={c:`Completed: ${l}.`,p:`Pending: ${l}. Not yet completed.`,a:`Awaiting approval: ${l}. No action taken until approved.`,e:`Escalated to Pod Leader: ${l}.`}[s]+($("#nn").value=="y"?" Customer notified via email.":"");
+$("#out").innerHTML=`<div class="box" id="nt">${esc(T)}</div><button class="btn" data-c="nt">Copy note</button>`}
+const ECAT=[['Order Confirmation','Thanks for your order, {name}! I can confirm we received it and it is being prepared. You will get a tracking email once it ships. [Add verified details]'],['Order Status','Thanks for checking in, {name}. Your order is currently [verified status]. [Next step or expected update].'],['Shipping Updates','Hi {name}, here is the latest on your shipment: [latest FedEx tracking update]. I will keep an eye on it.'],['Early Shipping','Hi {name}, thanks for asking. Some orders ship earlier than the date you may expect so they arrive fresh and on time. This was shared in your tracking email, our FAQ and at checkout. [Use approved holiday macro for exact wording]'],['Delayed Delivery','I am sorry your order is running late, {name}. FedEx currently shows [status]. I am following up and will update you by [time you can commit to].'],['Address Changes','Thanks for letting us know, {name}. I checked your order: [status]. [Updated in Shopify / FedEx must approve any correction, which I cannot guarantee].'],['Delivery Date Changes','I can look into a new delivery date, {name}. Your order is at [stage], so [what is possible].'],['Gift Message Requests','Happy to help, {name}! Please send the exact wording (up to 250 characters) and I will check whether your order can still be updated.'],['Product Changes','Thanks, {name}. I checked whether your order can still be changed: [status]. [Confirm the exact product and any gift message before changing].'],['Cancellation Requests','I understand, {name}. I checked your order: [status]. [Cancellation outcome per current policy, or that I am confirming with the team].'],['Refund Requests','Thanks for reaching out, {name}. I reviewed your request against our policy: [verified outcome]. [Exact refund state and timeline if processed].'],['Damaged Products','I am so sorry, {name}. Could you send a dated photo of the damage, the barcode under the board, the shipping label and the outer box? I will review right away.'],['Missing Items','Thanks for telling us, {name}. I am checking what your order included. Could you send a photo of the box contents?'],['Spoiled or Expired Products','I am sorry about this, {name}. Please do not eat anything you are unsure about. Could you send photos and the date on the package?'],['Product Information','Great question, {name}. [Verified product details]. I confirmed this against the product page.'],['Ingredient Questions','Thanks for asking, {name}. [Officially documented ingredients only]. If you need more, I will confirm with our team.'],['Allergen Questions','For your safety, {name}, I only share officially documented allergen information. [Documented info, or: I am confirming and will reply shortly].'],['Rewards and Points','Thanks, {name}. Your balance shows [verified balance]. [Redemption details, e.g. points to dollars, per current terms].'],['Promotional Codes','Sorry for the trouble, {name}. I checked the code: [expiration, exclusions or stacking reason].'],['Premium Package Protection','Good question, {name}. [Verified coverage on this order]. I will confirm what it covers before advising.'],['FedEx Issues','I am sorry for the FedEx trouble, {name}. Tracking shows [status]. I have [opened an investigation / contacted the shipping team] and will update you.'],['Holiday Inquiries','Thanks for reaching out, {name}. For holiday orders, [verified schedule]. [Use the approved holiday macro for early shipping or labels].'],['Customer Complaints','I hear you, {name}, and I am sorry. I am reviewing everything and will follow up with next steps. [No unapproved promises].'],['Positive Customer Feedback','Thank you so much, {name}! We are thrilled you enjoyed it, and I will share your kind words with the team.'],['Escalations','Thanks for your patience, {name}. I have asked a senior teammate to review your case and we will follow up as soon as we can.'],['Follow-up Emails','Hi {name}, just following up on [topic]. [Latest verified update]. Let me know if anything is still unresolved.'],['Resolution Confirmation','Hi {name}, confirming that [completed action, only if truly completed]. [Timeline]. Reply here if you need anything else.']];
+function fill(t){const v=i=>(document.getElementById(i)||{}).value||'';const m={'[Customer name]':v('fn'),'[order number]':v('fo'),'[item]':v('fi'),'[occasion detail]':v('fd')};for(const k in m)if(m[k].trim())t=t.split(k).join(m[k].trim());return t}
+ECAT.splice(0,ECAT.length,...[
+['Order Confirmation',`Hi [Customer name],
+
+Good news: order [order number] is in, and we're so glad you chose [item]. Our team is getting it ready now, and you'll get a tracking email the moment it ships.
+
+I hope [occasion detail] is wonderful. If anything about the order needs a second look, just reply here and I'll take care of it.`],
+['Order Status',`Hi [Customer name],
+
+Thanks for checking in on [order number]. I just looked it up, and right now it's [verified status].
+
+[What happens next, in your own words.] I'll keep an eye on it, and you can reply here anytime.`],
+['Shipping Updates',`Hi [Customer name],
+
+I pulled up your tracking for [order number] so you don't have to. The latest update from FedEx is: [latest scan and date].
+
+I can't control exactly when FedEx moves things along, but I'll gladly check again if you'd like.`],
+['Early Shipping',`Hi [Customer name],
+
+I can see why the early tracking email caught you off guard, so let me explain. During busy seasons we prepare and ship some orders earlier than you might expect so everything arrives fresh and on time. It was mentioned in your tracking email, our FAQ and at checkout, but I know it's easy to miss.
+
+Your [item] is packed in insulated packaging. [Use the approved holiday macro for exact wording.] Happy to go over the tracking with you.`],
+['Delayed Delivery',`Hi [Customer name],
+
+I'm sorry your order [order number] hasn't arrived yet, especially with [occasion detail] coming up. I checked, and FedEx currently shows [status].
+
+Here's what I'm doing: [action taken]. I'll write you again by [time you can commit to] with whatever I find.`],
+['Address Changes',`Hi [Customer name],
+
+Thanks for catching that so quickly. I looked at order [order number] and it's currently [verified status].
+
+[If editable: I've updated the address to the one you sent and double-checked it.] [If shipped: since FedEx already has the package, they have to approve any change, and I can't promise how it will turn out, but I'll request it right away.] Could you reply to confirm the full address is correct?`],
+['Delivery Date Changes',`Hi [Customer name],
+
+I'd be glad to help with a new date for [item]. Your order is at the [stage] stage, which means [what is and isn't possible].
+
+Which date works best for you? I'll check it and confirm before we change anything.`],
+['Gift Message Requests',`Hi [Customer name],
+
+What a lovely gift! I'd be happy to add a message. Could you send me the exact words you'd like on the card? We have room for up to 250 characters.
+
+Once I have it, I'll check your order and let you know it's done.`],
+['Product Changes',`Hi [Customer name],
+
+Thanks for letting me know you'd like to switch. I looked at [order number], and it's currently [verified status].
+
+[If possible: I can change it to the board you want. Please confirm the exact product, and the gift message if there is one.] [If not: I'm sorry, but at this stage the order can't be changed, and here is why.]`],
+['Cancellation Requests',`Hi [Customer name],
+
+I understand, and I'm sorry plans changed. I checked order [order number] and it's currently [verified status].
+
+[Honest outcome per current policy, or: I'm confirming with our team and will get back to you today.] I don't want to promise something I can't deliver, so I'll be straight with you as soon as I know.`],
+['Refund Requests',`Hi [Customer name],
+
+Thank you for explaining what happened with [order number]. I reviewed your request and here is where things stand: [verified outcome].
+
+[If processed: your refund went through, and it can take about X business days to show up. If pending: I've requested it and it isn't complete yet.]`],
+['Damaged Products',`Hi [Customer name],
+
+I'm so sorry your [item] arrived this way, especially if it was for [occasion detail]. That's not what we want for you.
+
+To review it properly, could you send: a dated photo of the damage, the barcode on the underside of the board, the shipping label, and a photo of the outer box? As soon as I have those, I'll look at everything and come back with next steps.`],
+['Missing Items',`Hi [Customer name],
+
+I'm sorry something seems to be missing from [order number]. I'm checking exactly what it should have included.
+
+Could you send a quick photo of everything in the box? That will help me sort it out.`],
+['Spoiled or Expired Products',`Hi [Customer name],
+
+Thank you for telling us, and I'm sorry. Please don't eat anything you're unsure about.
+
+Could you send photos of the product and the date printed on the package? I'll review your order and follow up as soon as I can.`],
+['Product Information',`Hi [Customer name],
+
+Great question! I checked the details for [item]: [verified details]. It's worth double-checking add-ons at checkout since not every board comes with the same extras.
+
+Is there anything else you'd like to know before you order?`],
+['Ingredient Questions',`Hi [Customer name],
+
+Thanks for asking about [item]. The ingredients we have documented are: [official list].
+
+If you need more detail than that, I'll gladly check with our team so you get an accurate answer.`],
+['Allergen Questions',`Hi [Customer name],
+
+Thank you for asking, and for being careful. I only share allergen information that is officially documented, because I want you to be safe. [Documented info, or: I'm confirming this with our team and will reply shortly.]
+
+Please hold off on ordering or eating it until you have that confirmation.`],
+['Rewards and Points',`Hi [Customer name],
+
+Thanks for reaching out about your rewards. I checked your account and your balance is [verified balance].
+
+[Redemption details per current terms.] Let me know if you'd like help applying them.`],
+['Promotional Codes',`Hi [Customer name],
+
+I'm sorry the code gave you trouble. I looked into it, and here is what happened: [specific reason: expired, excluded item, or can't be combined].
+
+[A real alternative if one is available, otherwise skip this line.]`],
+['Premium Package Protection',`Hi [Customer name],
+
+Good question. I looked at order [order number] and [it does / does not] include Premium Package Protection.
+
+[What it covers, from current terms.] If you'd like, I can walk you through how it applies to your situation.`],
+['FedEx Issues',`Hi [Customer name],
+
+I'm sorry FedEx has made this harder than it should be. Tracking for [order number] shows [status].
+
+Here's what I've done so far: [action]. I'll update you as soon as FedEx responds, and you're welcome to reply anytime.`],
+['Holiday Inquiries',`Hi [Customer name],
+
+Thanks for writing in, and happy holidays! For your [item] order, [verified schedule detail].
+
+We pack every board in insulated packaging so it arrives fresh. [Use the approved holiday macro if this is about early shipping or labels.]`],
+['Customer Complaints',`Hi [Customer name],
+
+I'm sorry. I read your message and I can tell how frustrating this has been. You should have a better experience.
+
+I'm going through your order carefully now, and I'll come back to you with next steps by [time].`],
+['Positive Customer Feedback',`Hi [Customer name],
+
+Your message made our day, thank you! We're so happy [item] was a hit for [occasion detail].
+
+I'm sharing your kind words with the whole team.`],
+['Escalations',`Hi [Customer name],
+
+Thank you for your patience. I want this handled correctly, so I've asked a senior teammate to review your case.
+
+You don't need to do anything for now. We'll write to you as soon as we have an answer.`],
+['Follow-up Emails',`Hi [Customer name],
+
+I wanted to follow up on [topic]. The latest I have is: [verified update].
+
+Is everything sorted on your end, or is there something I can still help with?`],
+['Resolution Confirmation',`Hi [Customer name],
+
+I'm writing to confirm that [action, only if it has actually been completed]. [Timeline if relevant.]
+
+Thank you for your patience, and please reply if anything isn't right.`]
+].map(e=>[e[0],e[1]+'\n\nWarmly,']));
+if(SD.ecat)ECAT.splice(0,ECAT.length,...SD.ecat);
+function templates(){const l=KB.filter(a=>a.em);return`<h1>Email templates</h1><div class='card f' style='margin-bottom:16px'><b>Personalize before you copy</b><span>Fill what you know. Copy replaces those spots. Any [brackets] left are for you to complete or delete after checking the facts.</span><div class='two'><div><label>Customer name</label><input id='fn'></div><div><label>Order number</label><input id='fo'></div><div><label>What they ordered</label><input id='fi'></div><div><label>Occasion or detail they shared</label><input id='fd' placeholder='e.g. a family dinner on Saturday'></div></div></div><h2>By category</h2>${ECAT.map((e,i)=>`<details><summary>${i+1}. ${e[0]}</summary><div class='box' id='ec${i}'>${esc(e[1].replace(/\{name\}/g,'[Customer name]')+'\n\n'+SIG)}</div><button class='btn' data-c='ec${i}'>Copy</button></details>`).join('')}<h2 style='margin-top:24px'>By scenario</h2>${l.map(a=>`<details><summary>${esc(a.t)}</summary><div class="box" id="t${a.id}">${esc(a.em.replace(/\{name\}/g,"[Customer name]").replace(/\{status\}/g,"[verified status]").replace(/\{action\}/g,"[action taken]")+"\n\n"+SIG)}</div><button class="btn" data-c="t${a.id}">Copy</button></details>`).join("")}`}
+function quick(){const r=[["Support email","info@boarderie.com"],["Phone","561-543-2313"],["Mon–Sat","9 AM–8 PM ET"],["Sunday","11 AM–5 PM ET"],["Gift message limit","250 characters"],["Damage photos","Within 24 hours of delivery (verify current policy)"],["Rewards","1,500 points = $15; 6,500 points = $65 (verify)"],["Address correction","About 24–48 hours, when applicable"],["Rewards refund","About 3–5 business days"]];return`<h1>Quick reference</h1><table>${r.map(x=>`<tr><th>${x[0]}</th><td>${x[1]}</td></tr>`).join("")}</table><p style="color:var(--mu)">Items marked "verify" need current policy confirmation.</p>`}
+function saved(){const m=ids=>ids.map(i=>KB.find(a=>a.id==i)).filter(Boolean).map(artCard).join("")||"<p>Nothing here yet.</p>";return`<h1>Saved and recent</h1><h2>Bookmarks</h2><div class="grid">${m(fav)}</div><h2 style="margin-top:24px">Recently viewed</h2><div class="grid">${m(rec)}</div>`}
+function admin(){if(!ADMIN)return"<h1>Admin</h1><p>Admin tools are for the site owner. Open this page while signed in to claude.ai as the owner.</p>";return`<h1>Admin</h1><div class="box">Changes you save here become a new version of this page and update it for everyone. The page reloads after each save.</div>
+<h2>Add article</h2><div class="f"><label>Title</label><input id="at"><label>Category</label><select id="ac">${CATS.map((c,i)=>`<option value="${i}">${c}</option>`).join("")}</select><label>Status</label><select id="as">${Object.entries(ST).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("")}</select><label>Short description</label><input id="ad"><label>Steps (one per line)</label><textarea id="ast" rows="4"></textarea><label>Policy</label><textarea id="ap2" rows="2"></textarea><label>Email template (use {name})</label><textarea id="ae" rows="3"></textarea><label>Source</label><input id="asr"></div>
+<div class="row"><button class="btn" id="sv">Save article</button><button class="btn alt" id="rs">Reset to starter content</button></div>
+<h2>Holiday announcement</h2><div class="f"><textarea id="an" rows="2">${esc(ANN)}</textarea></div><div class="row"><button class="btn" id="ansv">Save announcement</button></div><h2>Edit an email template</h2><div class="f"><select id="es">${ECAT.map((e,i)=>`<option value="${i}">${esc(e[0])}</option>`).join("")}</select><textarea id="et" rows="8">${esc(ECAT[0][1])}</textarea></div><div class="row"><button class="btn" id="etsv">Save template</button></div><h2>Manage</h2>${KB.map(a=>`<div class="card" style="margin:6px 0">${esc(a.t)} ${badge(a)} <button class="btn alt" data-ed="${a.id}" style="padding:3px 10px">Edit</button> <select data-ss="${a.id}">${Object.entries(ST).map(([k,v])=>`<option value="${k}"${k==a.s?" selected":""}>${v[0]}</option>`).join("")}</select> <button class="btn alt" data-del="${a.id}" style="float:right;padding:3px 10px">Archive</button></div>`).join("")}`}
+let HUB=load("hub",null)||[{t:"Organize Gorgias macros by category",p:"Macros take time to find mid-ticket",s:"Shared naming prefix and folders",b:"Faster, more consistent replies",pr:"High",st:"Suggested",a:"",n:""},{t:"Automate FedEx claim spreadsheet",p:"Claim rows are filled in by hand",s:"Prepare rows from order and tracking data",b:"Fewer errors, less time",pr:"Medium",st:"Suggested",a:"",n:""},{t:"Holiday prep checklist",p:"Early-shipping questions spike each season",s:"Pre-season macro review and agent briefing",b:"Fewer repeat contacts",pr:"High",st:"Suggested",a:"",n:""}];
+function hub(){const F=[["ht","Improvement title"],["hp","Current problem"],["hs2","Proposed solution"],["hb","Expected benefit"],["ha","Assigned person"],["hn","Notes"]];return`<h1>Support Operations Improvement Hub</h1><p style="color:var(--mu)">Ideas to help the team work faster together.</p><div class="grid">${HUB.map((h,i)=>`<div class="card"><b>${esc(h.t)}</b><span>Problem: ${esc(h.p)}<br>Solution: ${esc(h.s)}<br>Benefit: ${esc(h.b)}${h.a?"<br>Assigned: "+esc(h.a):""}${h.n?"<br>Notes: "+esc(h.n):""}</span><div style="margin-top:6px"><span class="tag">${h.pr}</span><select data-hst="${i}">${["Suggested","Planned","In progress","Done"].map(s=>`<option${s==h.st?" selected":""}>${s}</option>`).join("")}</select> <button class="btn alt" data-hd="${i}" style="padding:2px 10px">Remove</button></div></div>`).join("")}</div><h2 style="margin-top:24px">Add a suggestion</h2><div class="f two">${F.map(f=>`<div><label>${f[1]}</label><input id="${f[0]}"></div>`).join("")}<div><label>Priority</label><select id="hr"><option>High</option><option selected>Medium</option><option>Low</option></select></div></div><div class="row"><button class="btn" id="hadd">Add suggestion</button></div>`}
+let PROD=load('prod',null)||[{n:'Holiday Hosting Bundle',c:'Gift Bundles',d:'Large Charcuterie Board + 4 Baked Brie.'},{n:'Oprah Bundle',c:'Gift Bundles',d:'Large Board + 4 Baked Brie.'},{n:'Classic Medium & Charcuterie',c:'Classic Boards',d:'Includes one 4 oz box of Rosemary & Olive Oil Crackers.'},{n:'Large Cranberry, Orange & Pecan Baked Brie',c:'Baked Brie',d:'Fresh Honeycomb available as an add-on.'},{n:'Gluten-free crackers',c:'Add-ons',d:'Has been a $10 add-on. Verify current price.'},{n:"New Year's Small Classic",c:'Holiday Boards',d:'Serves about 3-4 people.'}];
+function products(){return`<h1>Product library</h1><p style='color:var(--mu)'>Starter references from past cases. Confirm each product on boarderie.com and in the order. Allergen and dietary data must come from official documentation.</p><div class='grid'>${PROD.map((p,i)=>`<div class='card'><b>${esc(p.n)}</b><span>${esc(p.c)}<br>${esc(p.d)}<br>Allergens and dietary: ${esc(p.al||'Not documented here. Verify before answering.')}</span><div style='margin-top:6px'><span class='tag ${ST.h[1]}'>${ST.h[0]}</span><button class='btn alt' data-pd='${i}' style='padding:2px 10px'>Remove</button></div></div>`).join('')}</div><h2 style='margin-top:24px'>Add a product</h2><div class='f two'><div><label>Name</label><input id='pn'></div><div><label>Category</label><input id='pc'></div><div><label>Description, size, serving, ingredients</label><input id='pd'></div><div><label>Official allergen and dietary info (leave blank if unknown)</label><input id='pa'></div></div><div class='row'><button class='btn' id='padd'>Add product</button></div>`}
+function results(q){const r=search(q);return`<h1>Results for "${esc(q)}"</h1>${r.length?`<div class="grid">${r.slice(0,9).map(artCard).join("")}</div><h2 style="margin-top:24px">Best match: ${esc(r[0].t)}</h2><p><b>Policy:</b> ${esc(r[0].pol)}</p><p><a href="#a-${r[0].id}">Open the full procedure, email and note</a></p>`:'<p>No match. Try fewer words, or add this topic in Admin.</p>'}`}
+function route(){const h=location.hash.slice(1)||"home";let v,on=h;
+if(h.startsWith("a-"))v=article(h.slice(2)),on="kb";else if(h.startsWith("cat-"))v=kb(+h.slice(4)),on="kb";else if(h.startsWith("s-"))v=results(decodeURIComponent(sessionStorageQ()));
+else v={home,kb:()=>kb(),email:emailGen,notes:noteGen,templates,quick,saved,admin,hub,products}[h]?.()||home();
+$("#view").innerHTML=v;drawNav(on);wire();if(!ADMIN)lockUI();window.scrollTo(0,0)}
+let LQ="";function sessionStorageQ(){return LQ}
+function runSearch(){const q=$("#q").value.trim();if(!q)return;LQ=q;$("#sug").style.display="none";location.hash==="#s-q"?route():location.hash="s-q"}
+function wire(){document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>copy(fill($("#"+b.dataset.c).textContent)));
+const g=(i,f)=>{const e=$("#"+i);if(e)e.onclick=f};g("mk",genEmail);g("nm",genNote);
+g("hadd",()=>{const v=i=>$("#"+i).value.trim();if(!v("ht")){toast("Add a title");return}HUB.push({t:v("ht"),p:v("hp"),s:v("hs2"),b:v("hb"),pr:$("#hr").value,st:"Suggested",a:v("ha"),n:v("hn")});save("hub",HUB);route()});
+g('padd',()=>{const v=i=>$('#'+i).value.trim();if(!v('pn')){toast('Add a name');return}PROD.push({n:v('pn'),c:v('pc'),d:v('pd'),al:v('pa')});save('prod',PROD);route()});
+document.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>{PROD.splice(+b.dataset.pd,1);save('prod',PROD);route()});
+document.querySelectorAll('[data-ss]').forEach(s=>s.onchange=()=>{const a=KB.find(x=>x.id==s.dataset.ss);a.s=s.value;a.upd=new Date().toISOString().slice(0,10);save('kb',KB);toast('Status updated')});
+g('ansv',()=>{ANN=$('#an').value.trim();save('kb',KB);toast('Saving')});
+const es=$('#es');if(es)es.onchange=()=>{$('#et').value=ECAT[+es.value][1]};
+g('etsv',()=>{ECAT[+$('#es').value][1]=$('#et').value;save('kb',KB);toast('Saving')});
+document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{const a=KB.find(x=>x.id==b.dataset.ed);EID=a.id;$('#at').value=a.t;$('#ac').value=a.c;$('#as').value=a.s;$('#ad').value=a.d;$('#ast').value=a.steps.join('\n');$('#ap2').value=a.pol;$('#ae').value=a.em||'';$('#asr').value=a.src||'';window.scrollTo(0,0);toast('Editing: '+a.t)});
+document.querySelectorAll("[data-hd]").forEach(b=>b.onclick=()=>{HUB.splice(+b.dataset.hd,1);save("hub",HUB);route()});
+document.querySelectorAll("[data-hst]").forEach(s=>s.onchange=()=>{HUB[+s.dataset.hst].st=s.value;save("hub",HUB);toast("Status updated")});
+g("th",e=>{e.preventDefault();const d=document.documentElement,dark=getComputedStyle(d).getPropertyValue("--bg").trim()=="#141b18";d.dataset.theme=dark?"light":"dark"});
+g("fv",()=>{const id=location.hash.slice(3);fav=fav.includes(id)?fav.filter(x=>x!=id):[...fav,id];save("fav",fav);route()});
+g("sv",()=>{const t=$("#at").value.trim();if(!t){toast("Add a title");return}const em=$("#ae").value.trim();const old=KB.find(a=>a.id==EID);KB=KB.filter(a=>a.id!=EID);KB.push({id:EID||"x"+Date.now().toString(36),upd:new Date().toISOString().slice(0,10),t,c:+$("#ac").value,s:$("#as").value,tags:old?old.tags:t.toLowerCase(),d:$("#ad").value,steps:$("#ast").value.split("\n").filter(Boolean),pol:$("#ap2").value||"Pending verification.",em,note:old?old.note:"Documented the action taken.",esc:old?old.esc:"Unclear policy or approval needed.",src:$("#asr").value});save("kb",KB);toast("Saved");route()});
+g("rs",()=>{if(confirm?.("Reset")!==false){}KB=SEED;save("kb",KB);route()});
+document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{KB=KB.filter(a=>a.id!=b.dataset.del);save("kb",KB);route()})}
+if(SD.hub)HUB=SD.hub;if(SD.prod)PROD=SD.prod;
+const q=$("#q"),sug=$("#sug");
+q.addEventListener("input",()=>{const r=q.value.trim().length>1?search(q.value).slice(0,5):[];sug.innerHTML=r.map(a=>`<a href="#a-${a.id}">${esc(a.t)}</a>`).join("");sug.style.display=r.length?"block":"none"});
+q.addEventListener("keydown",e=>{if(e.key=="Enter")runSearch()});$("#go").onclick=runSearch;
+document.addEventListener("click",e=>{if(!e.target.closest(".top"))sug.style.display="none";else if(e.target.closest("#sug a"))sug.style.display="none"});
+window.addEventListener("hashchange",route);route();
+</script></body></html>
